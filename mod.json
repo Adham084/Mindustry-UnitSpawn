@@ -1,0 +1,11 @@
+{
+	"name": "unit-spawm",
+	"author": "[royal]Adham084[]",
+	"displayName": "Unit Spawn",
+	"description": "Spawn any unit in sandbox or in multiplayer, with [stat]/js[] (if supported).\nCredits for deltanedas for making Unit Factory.",
+	"dependencies": [],
+	"version": "1.0",
+	"hidden": true,
+	"minGameVersion": 136,
+	"repo": "Adham084/Mindustry-UnitSpawn"
+}
