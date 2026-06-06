@@ -82,7 +82,7 @@ function initMainDialog() {
 
 	/* Unit info */
 	const info = table.table().get();
-	const image = info.image(spawn.unitType.uiIcon).height(64).padBottom(5).get();
+	const image = info.image(spawn.unitType.uiIcon).size(64).padBottom(5).get();
 	info.label(() => spawn.unitType.localizedName).padLeft(5);
 	table.row();
 
@@ -174,18 +174,13 @@ function initMainDialog() {
 	dialog.addCloseButton();
 	dialog.buttons.button("Spawn", Icon.modeAttack, spawn.spawn)
 	    .disabled(() => !Vars.world.passable(spawn.tileX, spawn.tileY));
-
+	    
 	const teamRect = extend(TextureRegionDrawable, Tex.whiteui, {});
 	teamRect.tint.set(spawn.team.color);
 	
-	dialog.buttons.button("Set Team", teamRect, 40, () => {
-        showTeamSelectionDialog();
-        teamRect.tint.set(spawn.team.color);
-    });
-}
-
-function showTeamSelectionDialog() {
-	Core.app.post(() => selection.show());
+	selection.hidden(() => teamRect.tint.set(spawn.team.color));
+	
+	dialog.buttons.button("Set Team", teamRect, 40, () => Core.app.post(() => selection.show()));
 }
 
 Events.run(Trigger.update, () => {
@@ -193,7 +188,7 @@ Events.run(Trigger.update, () => {
 		return;
 	}
 
-    // Clicked over a UI element, try again next time
+    // Clicked over a UI element.
 	if (Core.scene.hasMouse()) {
         return;
     }
